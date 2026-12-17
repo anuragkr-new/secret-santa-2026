@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A gift for Sajid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf6ef;
+    --bg-2: #f3e9da;
+    --ink: #2a1d17;
+    --muted: #7a6558;
+    --red: #b3261e;
+    --red-deep: #8c1c16;
+    --green: #1f5c45;
+    --gold: #c9973b;
+    --card: #ffffff;
+    --line: #e7d9c6;
+    --snow: rgba(179, 38, 30, .18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15100d; --bg-2: #1f1813; --ink: #f6ece1; --muted: #b8a596;
+      --red: #e0544a; --red-deep: #b3261e; --green: #5fae8c; --gold: #e2b860;
+      --card: #231b16; --line: #3a2d24; --snow: rgba(255, 255, 255, .55);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #15100d; --bg-2: #1f1813; --ink: #f6ece1; --muted: #b8a596;
+    --red: #e0544a; --red-deep: #b3261e; --green: #5fae8c; --gold: #e2b860;
+    --card: #231b16; --line: #3a2d24; --snow: rgba(255, 255, 255, .55);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 50% -10%, var(--bg-2), var(--bg) 60%);
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+
+  /* falling snow */
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .flake {
+    position: absolute; top: -10px; border-radius: 50%;
+    background: var(--snow);
+    animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translate3d(var(--drift), 105vh, 0); } }
+
+  main {
+    position: relative; z-index: 1;
+    max-width: 720px; margin: 0 auto;
+    padding: 56px 16px 72px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--green);
+    padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card);
+  }
+  h1 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(38px, 8vw, 64px);
+    line-height: 1.05;
+    margin: 20px 0 12px;
+    letter-spacing: -.01em;
+  }
+  h1 .name { color: var(--red); }
+  .lede { color: var(--muted); font-size: 18px; max-width: 520px; margin: 0 auto; }
+
+  /* gift box */
+  .gift-wrap { margin: 40px auto 8px; display: grid; place-items: center; }
+  .gift {
+    position: relative; width: 180px; height: 170px;
+    background: none; border: 0; padding: 0; cursor: pointer;
+    animation: wiggle 2.4s ease-in-out infinite;
+  }
+  .gift:focus-visible { outline: 3px solid var(--gold); outline-offset: 10px; border-radius: 12px; }
+  @keyframes wiggle {
+    0%, 70%, 100% { transform: rotate(0); }
+    76% { transform: rotate(-4deg); } 82% { transform: rotate(4deg); }
+    88% { transform: rotate(-2deg); } 94% { transform: rotate(2deg); }
+  }
+  .box, .lid { position: absolute; left: 50%; transform: translateX(-50%); background: var(--red); }
+  .box { bottom: 0; width: 160px; height: 112px; border-radius: 6px 6px 10px 10px; box-shadow: inset 0 -14px 0 rgba(0,0,0,.12); }
+  .lid {
+    top: 34px; width: 180px; height: 34px; border-radius: 8px;
+    background: var(--red-deep);
+    transition: transform .6s cubic-bezier(.3,1.6,.5,1), opacity .5s ease;
+    z-index: 2;
+  }
+  .ribbon-v { position: absolute; left: 50%; transform: translateX(-50%); width: 26px; background: var(--gold); }
+  .box .ribbon-v { top: 0; bottom: 0; }
+  .lid .ribbon-v { top: 0; bottom: 0; }
+  .bow { position: absolute; top: -30px; left: 50%; width: 80px; height: 36px; transform: translateX(-50%); }
+  .bow::before, .bow::after {
+    content: ""; position: absolute; top: 4px; width: 36px; height: 28px;
+    border: 7px solid var(--gold); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  }
+  .bow::before { left: 0; transform: rotate(-18deg); }
+  .bow::after { right: 0; transform: rotate(18deg); }
+  .gift.open { animation: none; }
+  .gift.open .lid { transform: translateX(-50%) translateY(-70px) rotate(-18deg); opacity: 0; }
+  .gift { cursor: default; }
+  .show-btn {
+    margin-top: 28px;
+    font: 600 17px "Inter", system-ui, sans-serif;
+    color: #fff; background: var(--red);
+    border: 0; border-radius: 999px; padding: 15px 30px; cursor: pointer;
+    box-shadow: 0 10px 24px -12px var(--red-deep);
+    transition: transform .12s ease, filter .2s ease, opacity .3s ease;
+  }
+  .show-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .show-btn:active { transform: scale(.97); }
+  .show-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .show-btn[hidden] { display: none; }
+
+  /* reveal */
+  .reveal { display: none; margin-top: 36px; }
+  .reveal.show { display: block; animation: rise .6s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .total {
+    display: inline-flex; align-items: baseline; gap: 10px;
+    font-family: "Fraunces", Georgia, serif;
+    margin-bottom: 8px;
+  }
+  .total .amt { font-size: clamp(44px, 10vw, 64px); font-weight: 700; color: var(--green); line-height: 1; }
+  .total .lbl { font-size: 18px; color: var(--muted); }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+
+  .cards { display: grid; gap: 14px; text-align: left; }
+  .card {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 18px;
+    box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 8px 24px -16px rgba(60,30,10,.35);
+    opacity: 0; animation: rise .5s ease forwards;
+  }
+  .card:nth-child(1) { animation-delay: .15s; }
+  .card:nth-child(2) { animation-delay: .3s; }
+  .card:nth-child(3) { animation-delay: .45s; }
+  .num {
+    width: 40px; height: 40px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--bg-2); color: var(--red);
+    font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 18px;
+  }
+  .meta { min-width: 0; }
+  .meta .val { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .code {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: clamp(15px, 4.2vw, 19px);
+    letter-spacing: .06em; font-weight: 500;
+    word-break: break-all;
+  }
+  .copy {
+    font: 600 14px "Inter", system-ui, sans-serif;
+    color: #fff; background: var(--green);
+    border: 0; border-radius: 10px; padding: 10px 14px; cursor: pointer;
+    min-width: 76px;
+    transition: transform .1s ease, background .2s ease;
+  }
+  .copy:hover { filter: brightness(1.08); }
+  .copy:active { transform: scale(.96); }
+  .copy:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .copy.done { background: var(--gold); color: #2a1d17; }
+
+  .howto {
+    margin-top: 32px; text-align: left;
+    background: var(--card); border: 1px dashed var(--line); border-radius: 16px;
+    padding: 20px 22px;
+  }
+  .howto h2 { font-family: "Fraunces", Georgia, serif; font-size: 20px; margin: 0 0 10px; }
+  .howto ol { margin: 0; padding-left: 20px; color: var(--ink); }
+  .howto li { margin: 4px 0; }
+  .howto .note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+
+  .card { grid-template-columns: auto 1fr; }
+  .private {
+    margin: 22px auto 0; max-width: 480px;
+    padding: 14px 18px; border-radius: 14px;
+    background: var(--card); border: 1px dashed var(--line);
+    color: var(--muted); font-size: 15px;
+  }
+  .sign {
+    margin-top: 40px;
+    font-family: "Fraunces", Georgia, serif; font-size: 22px;
+  }
+  .sign small { display: block; font-family: "Inter", sans-serif; font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+  @media (max-width: 480px) {
+    .card { grid-template-columns: auto 1fr; }
+    .copy { grid-column: 1 / -1; width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gift, .flake { animation: none !important; }
+    .flake { display: none; }
+    .card, .reveal.show { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+
+  <main>
+    <span class="eyebrow">Secret Santa 2026</span>
+    <h1>Merry Christmas,<br><span class="name">Sajid Aman!</span></h1>
+    <p class="lede">Your Secret Santa left something under the tree for you. Ready to see what it is?</p>
+
+    <div class="gift-wrap">
+      <div class="gift" id="gift" aria-hidden="true">
+        <div class="lid"><div class="ribbon-v"></div><div class="bow"></div></div>
+        <div class="box"><div class="ribbon-v"></div></div>
+      </div>
+      <button class="show-btn" id="show" aria-expanded="false" aria-controls="reveal">Open my gift 🎁</button>
+    </div>
+
+    <section class="reveal" id="reveal" aria-live="polite">
+      <div class="total"><span class="amt">₹3,000</span><span class="lbl">in Amazon gift cards</span></div>
+      <p class="sub">Three gift cards of ₹1,000 each. Treat yourself to something nice.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="num">1</div>
+          <div class="meta"><div class="val">Amazon gift card</div><div class="code">₹1,000</div></div>
+        </div>
+        <div class="card">
+          <div class="num">2</div>
+          <div class="meta"><div class="val">Amazon gift card</div><div class="code">₹1,000</div></div>
+        </div>
+        <div class="card">
+          <div class="num">3</div>
+          <div class="meta"><div class="val">Amazon gift card</div><div class="code">₹1,000</div></div>
+        </div>
+      </div>
+      <p class="private">🔒 Your codes are coming to you in a private message, so nobody else can use them.</p>
+
+      <p class="sign">Happy holidays! 🎄<small>From your Secret Santa</small></p>
+    </section>
+  </main>
+
+<script>
+  // snow
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+    var wrap = document.querySelector('.snow');
+    var n = window.innerWidth < 600 ? 28 : 50;
+    for (var i = 0; i < n; i++) {
+      var f = document.createElement('span');
+      var s = 3 + Math.random() * 5;
+      f.className = 'flake';
+      f.style.width = f.style.height = s + 'px';
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+      f.style.animationDuration = (8 + Math.random() * 10) + 's';
+      f.style.animationDelay = (-Math.random() * 18) + 's';
+      f.style.opacity = .4 + Math.random() * .6;
+      wrap.appendChild(f);
+    }
+  })();
+
+  // unwrap
+  var gift = document.getElementById('gift');
+  var reveal = document.getElementById('reveal');
+  var show = document.getElementById('show');
+  show.addEventListener('click', function () {
+    gift.classList.add('open');
+    show.setAttribute('aria-expanded', 'true');
+    show.hidden = true;
+    setTimeout(function () {
+      reveal.classList.add('show');
+      reveal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 450);
+  });
+
+  // copy buttons
+  function fallbackCopy(text) {
+    var t = document.createElement('textarea');
+    t.value = text; t.setAttribute('readonly', '');
+    t.style.position = 'absolute'; t.style.left = '-9999px';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(t);
+  }
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.getAttribute('data-code');
+      var done = function () {
+        btn.textContent = 'Copied ✓'; btn.classList.add('done');
+        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, function () { fallbackCopy(code); done(); });
+      } else { fallbackCopy(code); done(); }
+    });
+  });
+</script>
+</body>
+</html>
