@@ -191,7 +191,6 @@
   .howto li { margin: 4px 0; }
   .howto .note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
 
-  .card { grid-template-columns: auto 1fr; }
   .private {
     margin: 22px auto 0; max-width: 480px;
     padding: 14px 18px; border-radius: 14px;
@@ -238,18 +237,20 @@
       <div class="cards">
         <div class="card">
           <div class="num">1</div>
-          <div class="meta"><div class="val">Amazon gift card</div><div class="code">₹1,000</div></div>
+          <div class="meta"><div class="val">Amazon gift card · ₹1,000</div><div class="code" data-v="QVJEVi1WNFdHRjQtSk5WVg=="></div></div>
+          <button class="copy">Copy</button>
         </div>
         <div class="card">
           <div class="num">2</div>
-          <div class="meta"><div class="val">Amazon gift card</div><div class="code">₹1,000</div></div>
+          <div class="meta"><div class="val">Amazon gift card · ₹1,000</div><div class="code" data-v="MzZXRi1GWVVYV0ctVFFWUQ=="></div></div>
+          <button class="copy">Copy</button>
         </div>
         <div class="card">
           <div class="num">3</div>
-          <div class="meta"><div class="val">Amazon gift card</div><div class="code">₹1,000</div></div>
+          <div class="meta"><div class="val">Amazon gift card · ₹1,000</div><div class="code" data-v="VkdUTi1HWFdRS0QtRENXUA=="></div></div>
+          <button class="copy">Copy</button>
         </div>
       </div>
-      <p class="private">🔒 Your codes are coming to you in a private message, so nobody else can use them.</p>
 
       <p class="sign">Happy holidays! 🎄<small>From your Secret Santa</small></p>
     </section>
@@ -284,6 +285,11 @@
     gift.classList.add('open');
     show.setAttribute('aria-expanded', 'true');
     show.hidden = true;
+    document.querySelectorAll('.code[data-v]').forEach(function (el) {
+      var c = atob(el.getAttribute('data-v')).split('').reverse().join('');
+      el.textContent = c;
+      el.parentNode.parentNode.querySelector('.copy').setAttribute('data-code', c);
+    });
     setTimeout(function () {
       reveal.classList.add('show');
       reveal.scrollIntoView({ behavior: 'smooth', block: 'start' });
